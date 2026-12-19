@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FitStreak | Activity Tracker</title><link rel="stylesheet" href="style.css"></head>
+<link rel="stylesheet" href="./style.css">
+<body>
+<header><a class="brand" href="#">✦ FitStreak</a><span>Small moves. Strong habits.</span></header>
+<main>
+<section class="hero"><p>YOUR ACTIVITY, MADE VISIBLE</p><h1>Make every move <em>count.</em></h1><div>Record your movement, understand your week, and build a routine that works for you.</div></section>
+<section class="section-head"><div><small>LAST 7 DAYS · INCLUDING TODAY</small><h2>Your dashboard</h2></div><label>Weekly goal (minutes)<input id="goalInput" type="number" min="1" max="10000" value="300"></label></section>
+<section class="stats"><article><small>ACTIVE MINUTES</small><strong id="totalMinutes">0</strong><span>minutes this week</span></article><article><small>ACTIVE DAYS</small><strong id="activeDays">0</strong><span>days with activity</span></article><article><small>WEEKLY GOAL</small><strong id="goalDisplay">300</strong><span>target minutes</span></article></section>
+<section class="panel"><small>YOUR WEEKLY TARGET</small><div class="progress-head"><h3 id="progressTitle">You're getting started</h3><b id="progressPercent">0%</b></div><div class="track"><div id="progressFill"></div></div><p id="progressCaption">Log an activity to begin tracking.</p></section>
+<div class="columns">
+<section class="panel" id="addPanel"><small>BUILD YOUR RECORD</small><h2 id="formTitle">Add an activity</h2>
+<form id="activityForm"><input type="hidden" id="editId"><label>Date<input id="date" type="date" required></label>
+<label>Activity<select id="activity" required><option value="">Choose activity</option><option>Walking</option><option>Cycling</option><option>Running</option><option>Sports</option><option>Yoga</option><option>Dancing</option><option>Other</option></select></label>
+<label>Active minutes<input id="minutes" type="number" min="1" max="1440" step="1" placeholder="e.g. 30" required></label>
+<label>Energy after activity<select id="energy" required><option value="">Choose rating</option><option value="1">1 · Very low</option><option value="2">2 · Low</option><option value="3">3 · Moderate</option><option value="4">4 · Good</option><option value="5">5 · Excellent</option></select></label>
+<div class="actions"><button type="submit" id="saveButton">Save activity</button><button type="button" id="cancelEdit" class="secondary hidden">Cancel</button></div><p id="formMessage" role="status"></p></form></section>
+<section class="panel"><small>WHAT YOU'VE BEEN DOING</small><h2>Minutes by activity</h2><div id="chart" class="chart">Your chart will appear after you log activities.</div><p class="hint">Based on your last 7 days of records.</p></section></div>
+<section class="panel"><small>A LITTLE NUDGE</small><h2>Smart alerts</h2><div id="alerts" class="alerts" aria-live="polite"></div></section>
+<section class="panel"><div class="section-head"><div><small>YOUR SAVED RECORDS</small><h2>Activity history</h2></div><span id="recordCount">0 records</span></div>
+<div class="filters"><label>Search<input id="searchInput" type="search" placeholder="Search activity or date"></label><label>Activity<select id="categoryFilter"><option value="">All activities</option><option>Walking</option><option>Cycling</option><option>Running</option><option>Sports</option><option>Yoga</option><option>Dancing</option><option>Other</option></select></label><label>From<input id="fromDate" type="date"></label><label>To<input id="toDate" type="date"></label><button type="button" id="clearFilters" class="secondary">Clear filters</button></div>
+<div id="historyList" class="history"></div></section>
+</main><footer>FitStreak · Progress, not perfection. Keep moving at your own pace.</footer><script src="script.js"></script></body></html>
